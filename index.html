@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Melany 💜</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0d021a, #1f052d, #11001c);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Canvas para partículas */
+        #particleCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+            z-index: 2;
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        /* EFECTOS DE NEÓN MORADO */
+        .neon-title {
+            font-size: 2.8rem;
+            color: #fff;
+            text-shadow: 
+                0 0 5px #fff,
+                0 0 10px #bf55ec,
+                0 0 20px #9b59b6,
+                0 0 30px #8e44ad,
+                0 0 40px #8e44ad;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+            font-weight: 800;
+        }
+
+        .neon-subtitle {
+            font-size: 1.25rem;
+            color: #e8d5ff;
+            text-shadow: 
+                0 0 5px #fff,
+                0 0 10px #a29bfe,
+                0 0 20px #6c5ce7;
+            margin-bottom: 20px;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        /* RAMO DE FLORES PIXEL ART (SVG) */
+        .flower-container {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(191, 85, 236, 0.3);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 25px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 20px rgba(142, 68, 173, 0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .pixel-bouquet {
+            width: 140px;
+            height: 140px;
+            filter: drop-shadow(0 0 12px #bf55ec);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Reproductor de Música */
+        .music-player-card {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(191, 85, 236, 0.3);
+            border-radius: 20px;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .music-info {
+            text-align: left;
+        }
+
+        .music-title {
+            font-weight: bold;
+            color: #ffd700;
+            font-size: 1.05rem;
+        }
+
+        .music-artist {
+            font-size: 0.85rem;
+            color: #d1d1e0;
+        }
+
+        .play-btn {
+            background: linear-gradient(45deg, #8e44ad, #a29bfe);
+            border: none;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 0 12px rgba(142, 68, 173, 0.6);
+            transition: all 0.3s ease;
+        }
+
+        .play-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Tarjeta de Mensajes */
+        .main-card {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(191, 85, 236, 0.2);
+            border-radius: 24px;
+            padding: 25px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            margin-bottom: 25px;
+        }
+
+        .main-card p {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: #f0f0f5;
+            text-align: justify;
+            margin-bottom: 15px;
+        }
+
+        .small-love-message {
+            background: rgba(142, 68, 173, 0.15);
+            border-left: 4px solid #bf55ec;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: left;
+            margin: 20px 0;
+            box-shadow: 0 0 15px rgba(191, 85, 236, 0.2);
+        }
+
+        .small-love-message p {
+            font-size: 0.98rem;
+            line-height: 1.6;
+            color: #f3e5f5;
+            margin-bottom: 8px;
+            text-align: left;
+        }
+
+        .small-love-message p:last-child {
+            margin-bottom: 0;
+            font-weight: 600;
+            color: #e1bee7;
+        }
+
+        .quote-box {
+            background: rgba(255, 215, 0, 0.08);
+            border-left: 4px solid #ffd700;
+            padding: 12px 15px;
+            border-radius: 8px;
+            font-style: italic;
+            color: #ffe680;
+            margin: 15px 0;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        .highlight {
+            color: #d6a2e8;
+            font-weight: bold;
+        }
+
+        /* Botón Especial de Besos */
+        .btn-interactive {
+            background: linear-gradient(45deg, #8e44ad, #6c5ce7);
+            border: none;
+            color: white;
+            padding: 18px 24px;
+            border-radius: 50px;
+            font-size: 1.05rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(142, 68, 173, 0.5);
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        .btn-interactive:hover {
+            transform: scale(1.03);
+            box-shadow: 0 6px 25px rgba(142, 68, 173, 0.8);
+        }
+
+        /* Ventana Emergente */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 10;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            backdrop-filter: blur(8px);
+        }
+
+        .modal-content {
+            background: #180327;
+            border: 2px solid #bf55ec;
+            padding: 30px;
+            border-radius: 24px;
+            max-width: 450px;
+            text-align: center;
+            box-shadow: 0 0 35px rgba(191, 85, 236, 0.6);
+            animation: popIn 0.3s ease forwards;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.7); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-content h2 {
+            color: #bf55ec;
+            margin-bottom: 15px;
+        }
+
+        .modal-content p {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            color: #e6e6fa;
+        }
+
+        .modal-content p.love-text {
+            font-size: 1.15rem;
+            font-weight: bold;
+            color: #e056fd;
+            margin-bottom: 20px;
+        }
+
+        .close-btn {
+            background: #bf55ec;
+            border: none;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        footer {
+            margin-top: auto;
+            padding: 20px 0;
+            font-size: 0.85rem;
+            color: #a0a0c0;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Canción de Fondo -->
+    <audio id="bgAudio" loop>
+        <source src="vicente.mp3" type="audio/mpeg">
+        Tu navegador no soporta el audio.
+    </audio>
+
+    <div class="container">
+        
+        <!-- Nombre Neón Morado -->
+        <h1 class="neon-title">Melany</h1>
+        <div class="neon-subtitle">Felicidades a la mejor novia del universo 👑💜</div>
+
+        <!-- Ramo de Flores Pixel Art -->
+        <div class="flower-container">
+            <svg class="pixel-bouquet" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Rosas Púrpura y Rosa Pixeladas -->
+                <rect x="4" y="2" width="2" height="2" fill="#e056fd"/>
+                <rect x="6" y="1" width="2" height="2" fill="#be2edd"/>
+                <rect x="10" y="2" width="2" height="2" fill="#e056fd"/>
+                <rect x="8" y="3" width="2" height="2" fill="#ff7979"/>
+                <rect x="3" y="4" width="2" height="2" fill="#be2edd"/>
+                <rect x="11" y="4" width="2" height="2" fill="#be2edd"/>
+                
+                <!-- Centro de Flores -->
+                <rect x="5" y="3" width="2" height="2" fill="#badc58"/>
+                <rect x="9" y="3" width="2" height="2" fill="#badc58"/>
+                <rect x="7" y="4" width="2" height="2" fill="#f6e58d"/>
+
+                <!-- Envoltorio y Hojas Pixeladas -->
+                <rect x="4" y="6" width="2" height="2" fill="#6ab04c"/>
+                <rect x="10" y="6" width="2" height="2" fill="#6ab04c"/>
+                <rect x="6" y="6" width="4" height="2" fill="#f8a5c2"/>
+                <rect x="5" y="8" width="6" height="3" fill="#f78fb3"/>
+                <rect x="6" y="11" width="4" height="3" fill="#e55039"/>
+                <rect x="7" y="14" width="2" height="2" fill="#b71540"/>
+            </svg>
+        </div>
+
+        <!-- Reproductor de Música CORREGIDO -->
+        <div class="music-player-card">
+            <div class="music-info">
+                <div class="music-title">🎵 A pesar de todo</div>
+                <div class="music-artist">Vicente Fernández</div>
+            </div>
+            <button class="play-btn" onclick="toggleAudio()">▶ Escuchar Canción</button>
+        </div>
+
+        <!-- Mensaje Principal -->
+        <div class="main-card">
+            <p>¡Mi niña hermosa! 🌹</p>
+            <p>No importa la fecha ni el día en el calendario para que hoy sea especial, porque al final siempre se trata y se tratará solamente de ti.</p>
+            
+            <!-- Mensajito Especial -->
+            <div class="small-love-message">
+                <p>Eres mi primer, único y último gran amor, jamás soltaré tu mano. 💜</p>
+                <p>Que las dificultades y pequeños tropiezos jamás te hagan dudar del inmenso amor que te tengo.</p>
+                <p>Gracias por estar aquí conmigo. ✨</p>
+            </div>
+
+            <div class="quote-box">
+                "Dicen que yo estoy loco porque paso las noches despierto, dibujando en el pensamiento mil pecados de amor para vivirlos todos contigo..." 🎶
+            </div>
+
+            <p>Hoy es un día para celebrarte a ti, la mejor novia de este mundo, la que llena mis días de una felicidad real desde aquel instante en que nos reencontramos. Gracias por ser mi inspiración y a quien le he dedicado cada uno de mis días.</p>
+            
+            <!-- Frase bonita -->
+            <p><span class="highlight">Conmigo siempre vas a ser el centro de mi mundo, la dueña de cada uno de mis pensamientos y el amor de mi vida.</span> 👑💜</p>
+            
+            <p>Te amo infinitamente, por y para siempre. ♾️💗</p>
+        </div>
+
+        <!-- Botón Especial de Besos -->
+        <button class="btn-interactive" onclick="triggerKissBurst()">
+            <span>💋</span> Te debo muchos besos pero espero que estos alcancen <span>💖</span>
+        </button>
+
+        <footer>
+            Hecho con todo el amor del mundo para mi reina 🤍<br>
+            <strong>Por y para siempre ♾️</strong>
+        </footer>
+    </div>
+
+    <!-- Modal emergente -->
+    <div id="kissModal" class="modal">
+        <div class="modal-content">
+            <h2>💋 ¡Todos Estos Besos Son Tuyos! 💖</h2>
+            <p>Te mando todo mi cariño y todo mi amor aquí, para que aún estando lejos puedas sentir cada caricia en el alma. ✨</p>
+            <p class="love-text">Te amo. 💜</p>
+            <button class="close-btn" onclick="closeModal('kissModal')">Te Amo, Mi Vida 😚</button>
+        </div>
+    </div>
+
+    <script>
+        const audio = document.getElementById('bgAudio');
+        let isPlaying = false;
+
+        function toggleAudio() {
+            const btn = document.querySelector('.play-btn');
+            if (isPlaying) {
+                audio.pause();
+                btn.innerHTML = '▶ Escuchar Canción';
+                isPlaying = false;
+            } else {
+                audio.play();
+                btn.innerHTML = '⏸ Pausar';
+                isPlaying = true;
+            }
+        }
+
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        const particles = [];
+        const particleCount = 45;
+        const symbols = ['💜', '✨', '💋', '🌸', '🤍'];
+
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = canvas.height + Math.random() * 20;
+                this.size = Math.random() * 16 + 10;
+                this.speedY = Math.random() * 1.5 + 0.6;
+                this.speedX = Math.random() * 0.8 - 0.4;
+                this.opacity = Math.random() * 0.7 + 0.3;
+                this.char = symbols[Math.floor(Math.random() * symbols.length)];
+            }
+
+            update() {
+                this.y -= this.speedY;
+                this.x += this.speedX;
+                if (this.y < -20) {
+                    this.reset();
+                }
+            }
+
+            draw() {
+                ctx.globalAlpha = this.opacity;
+                ctx.font = `${this.size}px Arial`;
+                ctx.fillText(this.char, this.x, this.y);
+            }
+        }
+
+        for (let i = 0; i < particleCount; i++) {
+            particles.push(new Particle());
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        function triggerKissBurst() {
+            if(!isPlaying) toggleAudio();
+
+            for (let i = 0; i < 40; i++) {
+                const kiss = document.createElement('div');
+                kiss.innerHTML = Math.random() > 0.5 ? '💋' : '💜';
+                kiss.style.position = 'fixed';
+                kiss.style.left = Math.random() * 100 + 'vw';
+                kiss.style.top = Math.random() * 100 + 'vh';
+                kiss.style.fontSize = (Math.random() * 25 + 20) + 'px';
+                kiss.style.pointerEvents = 'none';
+                kiss.style.zIndex = '100';
+                kiss.style.transition = 'all 1.2s ease-out';
+                document.body.appendChild(kiss);
+
+                setTimeout(() => {
+                    kiss.style.transform = `translateY(-${Math.random() * 150 + 50}px) scale(1.6)`;
+                    kiss.style.opacity = '0';
+                }, 50);
+
+                setTimeout(() => {
+                    kiss.remove();
+                }, 1250);
+            }
+
+            setTimeout(() => {
+                document.getElementById('kissModal').style.display = 'flex';
+            }, 600);
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).style.display = 'none';
+        }
+    </script>
+</body>
+</html>
